@@ -2,7 +2,7 @@
 	[<p class="reponse_formulaire reponse_formulaire_ok">(#ENV**{message_ok})</p>]
 	[<p class="reponse_formulaire reponse_formulaire_erreur">(#ENV*{message_erreur})</p>]
 	[(#ENV{editable})
-	<form method="post" action="#ENV{action}"><div>
+	<form method="post" action="#ENV{action}" enctype="multipart/form-data"><div>
 		#ACTION_FORMULAIRE
 		<input type="hidden" name="id_publocale" value="#ENV{id_publocale}" />
 		<div class="editer-groupe">
@@ -24,6 +24,17 @@
 					<option value="#CLE"[(#CLE|=={#ENV{emplacement}}|oui)selected="selected"]>[(#VALEUR{libelle})] — [(#VALEUR{largeur})]×[(#VALEUR{hauteur})] px</option>
 					</BOUCLE_emplacements>
 				</select>
+			</div>
+
+			#SET{erreurs,#ENV**{erreurs}|table_valeur{image}}
+			<div class="editer editer_image[ (#GET{erreurs}|oui)erreur]">
+				<label for="publocale_image"><:publocale:champ_image:></label>
+				<p class="explication"><:publocale:champ_image_explication:></p>[
+				<span class="erreur_message">(#GET{erreurs})</span>
+				]<BOUCLE_image(PUBLOCALES){id_publocale=#ENV{id_publocale}}{statut==.*}{logo}>
+				<div class="publocale-actuelle">[(#LOGO_PUBLOCALE_NORMAL|image_reduire{480,160})]<span><:publocale:image_actuelle:></span></div>
+				</BOUCLE_image>
+				<input type="file" name="image" id="publocale_image" accept="image/jpeg,image/png,image/gif,image/webp" />
 			</div>
 
 			#SET{erreurs,#ENV**{erreurs}|table_valeur{url}}
@@ -65,8 +76,13 @@
 				<span class="erreur_message">(#GET{erreurs})</span>
 				]<input type="number" class="text" name="poids" id="publocale_poids" value="#ENV*{poids,1}" min="1" max="100" step="1" />
 			</div>
+			<div class="editer editer_statut">
+				<label><:publocale:champ_statut:></label>
+				<p class="explication"><:publocale:champ_statut_explication:></p>
+				<div class="choix"><input type="radio" name="statut" id="publocale_statut_publie" value="publie"[(#ENV{statut}|=={publie}|oui)checked="checked"] /><label for="publocale_statut_publie"><:publocale:statut_publie:></label></div>
+				<div class="choix"><input type="radio" name="statut" id="publocale_statut_prepa" value="prepa"[(#ENV{statut}|=={publie}|non)checked="checked"] /><label for="publocale_statut_prepa"><:publocale:statut_prepa:></label></div>
+			</div>
 		</div>
-		[(#ENV{id_publocale}|intval|non)<p class="explication"><:publocale:explication_image_apres:></p>]
 		<p class="boutons"><input type="submit" class="submit" value="<:bouton_enregistrer:>" /></p>
 	</div></form>
 	]

@@ -17,7 +17,7 @@
 	function init() {
 		var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		document.querySelectorAll('[data-publocale]').forEach(function (zone) {
-			var b = zone.querySelectorAll('.publocale__banniere');
+			var b = zone.querySelectorAll('.publocale-zone__banniere');
 			if (b.length < 2) { return; }
 			var courant = 0, pause = false;
 			function montrer(k) {

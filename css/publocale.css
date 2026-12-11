@@ -1,12 +1,6 @@
 /* Pub locale : emplacements publicitaires (surchargeable par le thème) */
-.publocale { position: relative; width: 100%; max-width: var(--publocale-largeur, 300px); margin: 0 auto; }
-.publocale__mention { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; margin-bottom: 4px; text-align: center; }
-.publocale__banniere { display: block; }
-.publocale__banniere[hidden] { display: none; }
-.publocale__image { display: block; width: 100%; height: auto; aspect-ratio: var(--publocale-ratio, auto); object-fit: cover; border-radius: 4px; }
-/* Espace privé : état de diffusion dans la liste */
-.publocale-etat { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 3px; font-size: 11px; background: #e6f4ea; color: #1e5b2e; }
-.publocale-etat--a_venir { background: #fff4d6; color: #6b4b00; }
-.publocale-etat--terminee { background: #eee; color: #555; }
-.publocale-vignette { display: block; margin-top: 4px; }
-.publocale-vignette img { display: block; max-width: 160px; height: auto; }
+.publocale-zone { position: relative; width: 100%; max-width: var(--publocale-largeur, 300px); margin: 0 auto; }
+.publocale-zone__mention { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; margin-bottom: 4px; text-align: center; }
+.publocale-zone__banniere { display: block; }
+.publocale-zone__banniere[hidden] { display: none; }
+.publocale-zone__image { display: block; width: 100%; height: auto; aspect-ratio: var(--publocale-ratio, auto); object-fit: cover; border-radius: 4px; }

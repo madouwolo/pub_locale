@@ -1,0 +1,11 @@
+/* Pub locale : espace privé */
+.publocale-etat { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 3px; font-size: 11px; background: #e6f4ea; color: #1e5b2e; }
+.publocale-etat--a_venir { background: #fff4d6; color: #6b4b00; }
+.publocale-etat--terminee { background: #eee; color: #555; }
+.publocale-vignette { display: block; margin-top: 4px; }
+.publocale-vignette img { display: block; max-width: 160px; height: auto; }
+.publocale-actuelle { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 10px; }
+.publocale-actuelle img { max-width: 100%; height: auto; border-radius: 4px; }
+.publocale-actuelle span { font-size: .85em; opacity: .7; }
+/* Sur la fiche d'une bannière, l'image se change dans le formulaire : on masque le cadre « logo » en double */
+body.publocale #navigation .formulaire_editer_logo { display: none; }

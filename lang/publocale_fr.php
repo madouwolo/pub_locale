@@ -20,8 +20,7 @@ $GLOBALS[$GLOBALS['idx_lang']] = [
 	'texte_changer_statut' => 'Cette bannière est :',
 	'statut_prepa' => 'hors ligne',
 	'statut_publie' => 'en ligne',
-	'explication_page' => 'Bannières diffusées par le site lui-même, sans régie externe. Une bannière s’affiche si elle est « en ligne », a une image et se trouve dans sa période de diffusion. Plusieurs bannières d’un même emplacement alternent, selon leur poids.',
-	'explication_image_apres' => 'Après l’enregistrement, déposez l’image dans le cadre « Image de la bannière » de sa fiche, puis passez-la « en ligne ».',
+	'explication_page' => 'Bannières diffusées par le site lui-même, sans régie externe. Une bannière s’affiche si elle est « en ligne », a une image et se trouve dans sa période de diffusion. Plusieurs bannières d’un même emplacement alternent, selon leur poids. Pour changer une bannière : « Modifier la bannière », tout se règle dans le même formulaire (image, lien, dates, diffusion).',
 	'titre_emplacements' => 'Emplacements',
 
 	// Champs
@@ -39,6 +38,10 @@ $GLOBALS[$GLOBALS['idx_lang']] = [
 	'champ_poids' => 'Poids',
 	'champ_poids_explication' => 'De 1 à 100. Une bannière de poids 2 sort deux fois plus souvent qu’une bannière de poids 1 au même emplacement.',
 	'champ_image' => 'Image',
+	'champ_image_explication' => 'JPG, PNG, GIF ou WebP, 5 Mo au plus. Idéalement deux fois le format de l’emplacement (800×192 pour l’en-tête). Choisir un fichier remplace l’image actuelle.',
+	'image_actuelle' => 'Image actuelle',
+	'champ_statut' => 'Diffusion',
+	'champ_statut_explication' => 'Une bannière en ligne ne s’affiche que pendant sa période et si elle a une image.',
 	'choisir' => '— choisir —',
 	'colonne_periode' => 'Période',
 	'colonne_poids' => 'Poids',
@@ -67,5 +70,9 @@ $GLOBALS[$GLOBALS['idx_lang']] = [
 	'erreur_url' => 'Le lien doit commencer par http:// ou https://.',
 	'erreur_date' => 'Date invalide.',
 	'erreur_date_fin' => 'La fin doit suivre le début.',
+	'erreur_image_envoi' => 'L’image n’a pas pu être envoyée.',
+	'erreur_image_poids' => 'Image trop lourde (5 Mo au plus).',
+	'erreur_image_format' => 'Ce fichier n’est pas une image JPG, PNG, GIF ou WebP.',
+	'erreur_statut' => 'Choix invalide.',
 	'erreur_poids' => 'Un nombre entier de 1 à 100.',
 ];

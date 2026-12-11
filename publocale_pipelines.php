@@ -23,5 +23,8 @@ function publocale_insert_head($flux) {
 }
 
 function publocale_header_prive_css($flux) {
-	return publocale_insert_head_css($flux);
+	if ($css = find_in_path('css/publocale_prive.css')) {
+		$flux .= '<link rel="stylesheet" href="' . timestamp($css) . '" type="text/css" />' . "\n";
+	}
+	return $flux;
 }
