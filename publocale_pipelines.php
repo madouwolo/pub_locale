@@ -21,3 +21,7 @@ function publocale_insert_head($flux) {
 	}
 	return $flux;
 }
+
+function publocale_header_prive_css($flux) {
+	return publocale_insert_head_css($flux);
+}

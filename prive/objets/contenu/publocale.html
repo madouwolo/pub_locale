@@ -17,7 +17,7 @@
 </div>]
 <div class="champ contenu_periode">
 	<div class="label"><:publocale:colonne_periode:></div>
-	<div class="periode">[(#DATE_DEBUT|publocale_date|sinon{<:publocale:sans_limite:>})] → [(#DATE_FIN|publocale_date|sinon{<:publocale:sans_limite:>})][ — (#STATUT|=={publie}|?{[(#DATE_DEBUT|publocale_etat{#DATE_FIN}|concat{publocale:etat_}|_T)],<:publocale:statut_prepa:>})]</div>
+	<div class="periode">[(#DATE_DEBUT|publocale_date|sinon{<:publocale:sans_limite:>})] → [(#DATE_FIN|publocale_date|sinon{<:publocale:sans_limite:>})][ — (#STATUT|=={publie}|?{#DATE_DEBUT,#VAL}|publocale_etat_contenu{#DATE_FIN,#STATUT})]</div>
 </div>
 <div class="champ contenu_poids">
 	<div class="label"><:publocale:colonne_poids:></div>

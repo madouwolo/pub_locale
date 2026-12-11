@@ -19,9 +19,10 @@
 	<BOUCLE_liste_publocales(PUBLOCALES){id_publocale?}{emplacement?}{where?}{recherche?}{statut?}{statut!=poubelle}{tri #ENV{par,date},#GET{defaut_tri}}{pagination #ENV{nb,20}}>
 		<tr class="[(#COMPTEUR_BOUCLE|alterner{row_odd,row_even})]">
 			<td class="statut">[(#STATUT|puce_statut{publocale,#ID_PUBLOCALE})]</td>
-			<td class="titre principale">[(#LOGO_PUBLOCALE_NORMAL|image_reduire{80,40})]
+			<td class="titre principale">
 				<a href="[(#ID_PUBLOCALE|generer_objet_url{publocale})]">#TITRE</a>
-				[(#STATUT|=={publie}|oui)[<span class="publocale-etat publocale-etat--(#DATE_DEBUT|publocale_etat{#DATE_FIN})">[(#DATE_DEBUT|publocale_etat{#DATE_FIN}|concat{publocale:etat_}|_T)]</span>]]
+				[<span class="publocale-vignette">(#LOGO_PUBLOCALE_NORMAL|image_reduire{160,40})</span>]
+				[(#STATUT|publocale_pastille_etat{#DATE_DEBUT,#DATE_FIN})]
 			</td>
 			<td class="emplacement secondaire">[(#EMPLACEMENT|publocale_libelle_emplacement)]</td>
 			<td class="periode secondaire">[(#DATE_DEBUT|publocale_date|sinon{…})] → [(#DATE_FIN|publocale_date|sinon{…})]</td>

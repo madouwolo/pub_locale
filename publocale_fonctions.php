@@ -96,7 +96,7 @@ function publocale_date($date) {
 	if ($date === '' || strncmp($date, '0000', 4) === 0) {
 		return '';
 	}
-	return affdate_court($date);
+	return affdate_jourcourt($date);
 }
 
 /**
@@ -111,4 +111,23 @@ function publocale_etat($date_debut, $date_fin) {
 		return 'terminee';
 	}
 	return 'en_cours';
+}
+
+/** Libellé de l'état de diffusion (en diffusion, à venir, terminée). */
+function publocale_etat_texte($date_debut, $date_fin) {
+	return _T('publocale:etat_' . publocale_etat($date_debut, $date_fin));
+}
+
+/** Pastille d'état de diffusion pour la liste de l'espace privé (vide si la bannière est hors ligne). */
+function publocale_pastille_etat($statut, $date_debut, $date_fin) {
+	if ($statut !== 'publie') {
+		return '';
+	}
+	$etat = publocale_etat($date_debut, $date_fin);
+	return '<span class="publocale-etat publocale-etat--' . $etat . '">' . _T('publocale:etat_' . $etat) . '</span>';
+}
+
+/** État affiché sur la fiche : état de diffusion si en ligne, sinon « hors ligne ». */
+function publocale_etat_contenu($date_debut, $date_fin, $statut) {
+	return $statut === 'publie' ? publocale_etat_texte($date_debut, $date_fin) : _T('publocale:statut_prepa');
 }
