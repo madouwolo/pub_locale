@@ -12,8 +12,13 @@ function action_publocale_clic_dist() {
 	include_spip('inc/headers');
 	include_spip('publocale_fonctions');
 	$id = (int) _request('id');
-	$row = $id ? sql_fetsel('url, statut', 'spip_publocales', 'id_publocale=' . $id) : null;
-	if (!$row || $row['statut'] !== 'publie' || !publocale_url_valide($row['url'])) {
+	$row = $id ? sql_fetsel('url, statut, date_debut, date_fin', 'spip_publocales', 'id_publocale=' . $id) : null;
+	if (
+		!$row
+		|| $row['statut'] !== 'publie'
+		|| publocale_etat($row['date_debut'], $row['date_fin']) !== 'en_cours'
+		|| !publocale_url_valide($row['url'])
+	) {
 		redirige_par_entete(url_de_base());
 		return;
 	}

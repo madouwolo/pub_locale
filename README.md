@@ -5,7 +5,7 @@ Plugin pour SPIP 4.2 à 4.4, sans dépendance et **sans régie externe** : le si
 - **Emplacements nommés**, chacun avec son format : `entete` (400×96), `entre_blocs` (970×90), `colonne` (300×250), `article` (728×90). Un thème en ajoute ou en modifie par le pipeline `publocale_emplacements`.
 - **Bannière** : nom, emplacement, image (cadre « Image de la bannière » de sa fiche), lien http(s) facultatif, texte de remplacement, dates de début et de fin (facultatives), poids (1 à 100), statut en ligne / hors ligne.
 - **Alternance** : toutes les bannières actives d'un emplacement sont envoyées ; le script en montre une tirée au sort selon son poids, puis les fait alterner (pause au survol et au focus ; pas d'alternance si le lecteur a demandé de réduire les animations). Sans JavaScript, la première s'affiche.
-- **Clics** comptés par `spip.php?action=publocale_clic&id=N`, qui redirige vers le lien enregistré en base (jamais vers une adresse reçue : pas de redirection ouverte). Liens en `rel="sponsored noopener"`.
+- **Clics** (seulement pendant la période de diffusion) comptés par `spip.php?action=publocale_clic&id=N`, qui redirige vers le lien enregistré en base (jamais vers une adresse reçue : pas de redirection ouverte). Liens en `rel="sponsored noopener"`.
 - **Espace privé** : Édition › Publicités (administrateurs non restreints seulement) : liste, état de diffusion (en diffusion, à venir, terminée), clics, emplacements et nombre de bannières diffusées.
 
 ## Installation
@@ -39,7 +39,7 @@ Nom technique : lettres minuscules, chiffres et `_`. `rotation` : secondes entre
 
 ## Cache
 
-L'inclusion a son propre cache de 10 minutes : une bannière mise en ligne ou retirée apparaît ou disparaît au plus tard 10 minutes après (immédiatement après une modification dans l'espace privé, qui vide le cache concerné). Le tirage au sort se fait dans le navigateur : il fonctionne même quand la page est en cache.
+L'inclusion a son propre cache de 10 minutes : une bannière mise en ligne ou retirée apparaît ou disparaît au plus tard 10 minutes après (pour la voir aussitôt : Maintenance › Vider le cache). Le tirage au sort se fait dans le navigateur : il fonctionne même quand la page est en cache.
 
 ## Licence
 
