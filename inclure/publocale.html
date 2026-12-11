@@ -1,0 +1,18 @@
+[(#REM)
+	Emplacement publicitaire. Paramètre : emplacement (voir publocale_emplacements()).
+	Rien n'est produit sans bannière publiée, en cours de diffusion et munie d'une image.
+	Toutes les bannières actives sont envoyées ; javascript/publocale.js en montre une, tirée au sort selon son poids,
+	et les fait alterner. Sans javascript, la première est affichée. Cache court : une bannière arrivée
+	à sa date de fin disparaît au plus tard 10 minutes après.
+]#CACHE{600}
+#SET{emp,#ENV{emplacement}|publocale_emplacement}
+<B_publocale>
+<div class="publocale publocale--[(#ENV{emplacement}|attribut_html)]" data-publocale data-rotation="[(#GET{emp}|table_valeur{rotation})]" style="--publocale-largeur: [(#GET{emp}|table_valeur{largeur})]px; --publocale-ratio: [(#GET{emp}|table_valeur{largeur})] / [(#GET{emp}|table_valeur{hauteur})];">
+	<span class="publocale__mention"><:publocale:mention_publicite:></span>
+	<BOUCLE_publocale(PUBLOCALES){id_publocale IN #ENV{emplacement}|publocale_actives}{logo}{par hasard}>
+	[(#SET{img,[(#LOGO_PUBLOCALE_NORMAL|image_passe_partout{#GET{emp}|table_valeur{largeur}|mult{2},#GET{emp}|table_valeur{hauteur}|mult{2}}|image_recadre{#GET{emp}|table_valeur{largeur}|mult{2},#GET{emp}|table_valeur{hauteur}|mult{2},center}|inserer_attribut{alt,#TEXTE_ALT|sinon{#TITRE}|textebrut}|inserer_attribut{loading,lazy}|inserer_attribut{class,publocale__image})]})]
+	[(#URL|publocale_url_valide|oui)<a class="publocale__banniere" href="[(#ID_PUBLOCALE|publocale_url_clic)]" rel="sponsored noopener" target="_blank" data-poids="#POIDS"[ (#COMPTEUR_BOUCLE|>{1}|oui)hidden]>#GET{img}</a>]
+	[(#URL|publocale_url_valide|non)<span class="publocale__banniere" data-poids="#POIDS"[ (#COMPTEUR_BOUCLE|>{1}|oui)hidden]>#GET{img}</span>]
+	</BOUCLE_publocale>
+</div>
+</B_publocale>

@@ -1,0 +1,42 @@
+[(#SET{defaut_tri,#ARRAY{date,#ENV{date_sens,-1},titre,1,emplacement,1,clics,-1,id_publocale,1}})]
+<B_liste_publocales>
+#ANCRE_PAGINATION
+<div class="liste-objets publocales">
+<table class="spip liste">
+[<caption><strong class="caption">(#ENV*{titre,#GRAND_TOTAL|singulier_ou_pluriel{publocale:info_1_publocale,publocale:info_nb_publocales}})</strong></caption>]
+	<thead>
+		<tr class="first_row">
+			<th class="statut" scope="col">[(#TRI{statut,<span title="<:lien_trier_statut|attribut_html:>">#</span>,ajax})]</th>
+			<th class="titre principale" scope="col">[(#TRI{titre,<:publocale:champ_titre:>,ajax})]</th>
+			<th class="emplacement" scope="col">[(#TRI{emplacement,<:publocale:champ_emplacement:>,ajax})]</th>
+			<th class="periode" scope="col"><:publocale:colonne_periode:></th>
+			<th class="poids" scope="col"><:publocale:colonne_poids:></th>
+			<th class="clics" scope="col">[(#TRI{clics,<:publocale:colonne_clics:>,ajax})]</th>
+			<th class="id" scope="col">[(#TRI{id_publocale,<:info_numero_abbreviation:>,ajax})]</th>
+		</tr>
+	</thead>
+	<tbody>
+	<BOUCLE_liste_publocales(PUBLOCALES){id_publocale?}{emplacement?}{where?}{recherche?}{statut?}{statut!=poubelle}{tri #ENV{par,date},#GET{defaut_tri}}{pagination #ENV{nb,20}}>
+		<tr class="[(#COMPTEUR_BOUCLE|alterner{row_odd,row_even})]">
+			<td class="statut">[(#STATUT|puce_statut{publocale,#ID_PUBLOCALE})]</td>
+			<td class="titre principale">[(#LOGO_PUBLOCALE_NORMAL|image_reduire{80,40})]
+				<a href="[(#ID_PUBLOCALE|generer_objet_url{publocale})]">#TITRE</a>
+				[(#STATUT|=={publie}|oui)[<span class="publocale-etat publocale-etat--(#DATE_DEBUT|publocale_etat{#DATE_FIN})">[(#DATE_DEBUT|publocale_etat{#DATE_FIN}|concat{publocale:etat_}|_T)]</span>]]
+			</td>
+			<td class="emplacement secondaire">[(#EMPLACEMENT|publocale_libelle_emplacement)]</td>
+			<td class="periode secondaire">[(#DATE_DEBUT|publocale_date|sinon{…})] → [(#DATE_FIN|publocale_date|sinon{…})]</td>
+			<td class="poids secondaire">#POIDS</td>
+			<td class="clics secondaire">#CLICS</td>
+			<td class="id">[(#AUTORISER{modifier,publocale,#ID_PUBLOCALE}|?{
+				<a href="[(#URL_ECRIRE{publocale_edit,id_publocale=#ID_PUBLOCALE})]" title="<:publocale:icone_modifier_publocale|attribut_html:>">#ID_PUBLOCALE</a>,
+				#ID_PUBLOCALE
+			})]</td>
+		</tr>
+	</BOUCLE_liste_publocales>
+	</tbody>
+</table>
+[<nav class="pagination">(#PAGINATION{prive})</nav>]
+</div>
+</B_liste_publocales>[
+<div class="liste-objets publocales caption-wrap"><strong class="caption">(#ENV*{sinon,''})</strong></div>
+]<//B_liste_publocales>

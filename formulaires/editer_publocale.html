@@ -1,0 +1,73 @@
+<div class="formulaire_spip formulaire_editer formulaire_#FORM formulaire_#FORM-#ENV{id_publocale,nouveau}">
+	[<p class="reponse_formulaire reponse_formulaire_ok">(#ENV**{message_ok})</p>]
+	[<p class="reponse_formulaire reponse_formulaire_erreur">(#ENV*{message_erreur})</p>]
+	[(#ENV{editable})
+	<form method="post" action="#ENV{action}"><div>
+		#ACTION_FORMULAIRE
+		<input type="hidden" name="id_publocale" value="#ENV{id_publocale}" />
+		<div class="editer-groupe">
+			#SET{name,titre}#SET{erreurs,#ENV**{erreurs}|table_valeur{#GET{name}}}
+			<div class="editer editer_titre obligatoire[ (#GET{erreurs}|oui)erreur]">
+				<label for="publocale_titre"><:publocale:champ_titre:></label>
+				<p class="explication"><:publocale:champ_titre_explication:></p>[
+				<span class="erreur_message">(#GET{erreurs})</span>
+				]<input type="text" class="text" name="titre" id="publocale_titre" value="#ENV*{titre}" required />
+			</div>
+
+			#SET{erreurs,#ENV**{erreurs}|table_valeur{emplacement}}
+			<div class="editer editer_emplacement obligatoire[ (#GET{erreurs}|oui)erreur]">
+				<label for="publocale_emplacement"><:publocale:champ_emplacement:></label>[
+				<span class="erreur_message">(#GET{erreurs})</span>
+				]<select name="emplacement" id="publocale_emplacement" class="select" required>
+					<option value=""><:publocale:choisir:></option>
+					<BOUCLE_emplacements(DATA){source table, #ENV{_emplacements}}>
+					<option value="#CLE"[(#CLE|=={#ENV{emplacement}}|oui)selected="selected"]>[(#VALEUR{libelle})] — [(#VALEUR{largeur})]×[(#VALEUR{hauteur})] px</option>
+					</BOUCLE_emplacements>
+				</select>
+			</div>
+
+			#SET{erreurs,#ENV**{erreurs}|table_valeur{url}}
+			<div class="editer editer_url[ (#GET{erreurs}|oui)erreur]">
+				<label for="publocale_url"><:publocale:champ_url:></label>
+				<p class="explication"><:publocale:champ_url_explication:></p>[
+				<span class="erreur_message">(#GET{erreurs})</span>
+				]<input type="url" class="text" name="url" id="publocale_url" value="#ENV*{url}" placeholder="https://" />
+			</div>
+
+			#SET{erreurs,#ENV**{erreurs}|table_valeur{texte_alt}}
+			<div class="editer editer_texte_alt[ (#GET{erreurs}|oui)erreur]">
+				<label for="publocale_texte_alt"><:publocale:champ_texte_alt:></label>
+				<p class="explication"><:publocale:champ_texte_alt_explication:></p>[
+				<span class="erreur_message">(#GET{erreurs})</span>
+				]<input type="text" class="text" name="texte_alt" id="publocale_texte_alt" value="#ENV*{texte_alt}" />
+			</div>
+
+			#SET{erreurs,#ENV**{erreurs}|table_valeur{date_debut}}
+			<div class="editer editer_date_debut[ (#GET{erreurs}|oui)erreur]">
+				<label for="publocale_date_debut"><:publocale:champ_date_debut:></label>
+				<p class="explication"><:publocale:champ_date_debut_explication:></p>[
+				<span class="erreur_message">(#GET{erreurs})</span>
+				]<input type="date" class="text date" name="date_debut" id="publocale_date_debut" value="#ENV*{date_debut}" />
+			</div>
+
+			#SET{erreurs,#ENV**{erreurs}|table_valeur{date_fin}}
+			<div class="editer editer_date_fin[ (#GET{erreurs}|oui)erreur]">
+				<label for="publocale_date_fin"><:publocale:champ_date_fin:></label>
+				<p class="explication"><:publocale:champ_date_fin_explication:></p>[
+				<span class="erreur_message">(#GET{erreurs})</span>
+				]<input type="date" class="text date" name="date_fin" id="publocale_date_fin" value="#ENV*{date_fin}" />
+			</div>
+
+			#SET{erreurs,#ENV**{erreurs}|table_valeur{poids}}
+			<div class="editer editer_poids[ (#GET{erreurs}|oui)erreur]">
+				<label for="publocale_poids"><:publocale:champ_poids:></label>
+				<p class="explication"><:publocale:champ_poids_explication:></p>[
+				<span class="erreur_message">(#GET{erreurs})</span>
+				]<input type="number" class="text" name="poids" id="publocale_poids" value="#ENV*{poids,1}" min="1" max="100" step="1" />
+			</div>
+		</div>
+		[(#ENV{id_publocale}|intval|non)<p class="explication"><:publocale:explication_image_apres:></p>]
+		<p class="boutons"><input type="submit" class="submit" value="<:bouton_enregistrer:>" /></p>
+	</div></form>
+	]
+</div>

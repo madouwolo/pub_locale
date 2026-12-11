@@ -1,0 +1,6 @@
+/* Pub locale : emplacements publicitaires (surchargeable par le thème) */
+.publocale { position: relative; width: 100%; max-width: var(--publocale-largeur, 300px); margin: 0 auto; }
+.publocale__mention { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; margin-bottom: 4px; text-align: center; }
+.publocale__banniere { display: block; }
+.publocale__banniere[hidden] { display: none; }
+.publocale__image { display: block; width: 100%; height: auto; aspect-ratio: var(--publocale-ratio, auto); object-fit: cover; border-radius: 4px; }

@@ -1,0 +1,30 @@
+<BOUCLE_publocale(PUBLOCALES){id_publocale=#ENV{id}}{statut==.*}>
+<div class="champ contenu_emplacement">
+	<div class="label"><:publocale:champ_emplacement:></div>
+	<div class="emplacement">[(#EMPLACEMENT|publocale_libelle_emplacement)]</div>
+</div>
+<div class="champ contenu_image">
+	<div class="label"><:publocale:champ_image:></div>
+	<div class="image">[(#LOGO_PUBLOCALE_NORMAL|image_reduire{600,300}|sinon{<em><:publocale:info_sans_image:></em>})]</div>
+</div>
+<div class="champ contenu_url">
+	<div class="label"><:publocale:champ_url:></div>
+	<div class="url">[<a href="(#URL)" rel="noopener" target="_blank">#URL</a>][(#URL|non)<em><:publocale:info_sans_lien:></em>]</div>
+</div>
+[<div class="champ contenu_texte_alt">
+	<div class="label"><:publocale:champ_texte_alt:></div>
+	<div class="texte_alt">(#TEXTE_ALT)</div>
+</div>]
+<div class="champ contenu_periode">
+	<div class="label"><:publocale:colonne_periode:></div>
+	<div class="periode">[(#DATE_DEBUT|publocale_date|sinon{<:publocale:sans_limite:>})] → [(#DATE_FIN|publocale_date|sinon{<:publocale:sans_limite:>})][ — (#STATUT|=={publie}|?{[(#DATE_DEBUT|publocale_etat{#DATE_FIN}|concat{publocale:etat_}|_T)],<:publocale:statut_prepa:>})]</div>
+</div>
+<div class="champ contenu_poids">
+	<div class="label"><:publocale:colonne_poids:></div>
+	<div class="poids">#POIDS</div>
+</div>
+<div class="champ contenu_clics">
+	<div class="label"><:publocale:colonne_clics:></div>
+	<div class="clics">#CLICS</div>
+</div>
+</BOUCLE_publocale>

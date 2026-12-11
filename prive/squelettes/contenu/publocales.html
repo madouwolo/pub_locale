@@ -1,0 +1,20 @@
+[(#AUTORISER{voir,publocales}|sinon_interdire_acces)]
+<h1 class="grostitre"><:publocale:titre_publocales:></h1>
+<p class="explication"><:publocale:explication_page:></p>
+<INCLURE{fond=prive/objets/liste/publocales,env,ajax,sinon=<:publocale:info_aucun_publocale:>} />
+[(#AUTORISER{creer,publocale})
+	[(#URL_ECRIRE{publocale_edit,new=oui}|icone_verticale{<:publocale:icone_creer_publocale:>,publocale,new,right})]
+]
+<div class="nettoyeur"></div>
+<h2><:publocale:titre_emplacements:></h2>
+<table class="spip liste">
+	<thead><tr class="first_row"><th scope="col"><:publocale:champ_emplacement:></th><th scope="col"><:publocale:colonne_nom:></th><th scope="col"><:publocale:colonne_format:></th><th scope="col"><:publocale:colonne_actives:></th></tr></thead>
+	<tbody>
+	<BOUCLE_emp(DATA){source table, #VAL|publocale_emplacements}>
+		<tr class="[(#COMPTEUR_BOUCLE|alterner{row_odd,row_even})]">
+			<td>#VALEUR{libelle}</td><td><code>#CLE</code></td><td>[(#VALEUR{largeur})]×[(#VALEUR{hauteur})] px</td>
+			<td>[(#CLE|publocale_actives|array_filter|count)]</td>
+		</tr>
+	</BOUCLE_emp>
+	</tbody>
+</table>

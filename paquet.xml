@@ -1,0 +1,24 @@
+<paquet
+	prefix="publocale"
+	categorie="communication"
+	version="1.0.0"
+	etat="test"
+	compatibilite="[4.2.0;4.4.*]"
+	schema="1.0.0"
+	logo="images/publocale-32.svg"
+>
+	<nom>Pub locale</nom>
+	<!-- Bannières publicitaires gérées sur le site, sans régie externe : emplacements nommés,
+	     image + lien, dates de début et de fin, alternance pondérée, compteur de clics. -->
+	<auteur>Mamadou Coulibaly</auteur>
+	<licence>GNU/GPL</licence>
+
+	<pipeline nom="declarer_tables_interfaces" inclure="base/publocale.php" />
+	<pipeline nom="declarer_tables_objets_sql" inclure="base/publocale.php" />
+	<pipeline nom="autoriser" inclure="publocale_autorisations.php" />
+	<pipeline nom="insert_head_css" inclure="publocale_pipelines.php" />
+	<pipeline nom="insert_head" inclure="publocale_pipelines.php" />
+	<pipeline nom="publocale_emplacements" action="" />
+
+	<menu nom="publocales" titre="publocale:titre_menu" parent="menu_edition" icone="images/publocale-16.svg" action="publocales" />
+</paquet>

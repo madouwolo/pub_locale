@@ -1,0 +1,6 @@
+<BOUCLE_publocale(PUBLOCALES){id_publocale=#ENV{id}}{statut==.*}>
+<div class="infos">
+	<div class="numero"><:publocale:titre_publocale_numero:><p>#ID_PUBLOCALE</p></div>
+	#FORMULAIRE_INSTITUER_OBJET{publocale,#ID_PUBLOCALE}
+</div>
+</BOUCLE_publocale>
